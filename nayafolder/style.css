@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>I'm Sorry ❤️</title>
+    <style>
+        body {
+            background: linear-gradient(to right, #ff9a9e, #fad0c4);
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 50px;
+            color: #333;
+            overflow: hidden;
+        }
+
+        h1 {
+            font-size: 45px;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        p {
+            font-size: 20px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            background-color: #ff4d6d;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            cursor: pointer;
+            margin: 10px;
+        }
+
+        button:hover {
+            background-color: #e63950;
+        }
+
+        #hiddenMessage {
+            display: none;
+            margin-top: 20px;
+            font-size: 22px;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        .name {
+            color: #ff2e63;
+            font-weight: bold;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+
+        /* Floating hearts */
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            color: red;
+            font-size: 20px;
+            animation: floatUp 5s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-800px) scale(1.5);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>I'm Really Sorry, <span class="name">Aisha</span> ❤️</h1>
+
+    <p>
+        Dear <span class="name">Aisha</span>,  
+        I know I hurt you, and I truly regret it...  
+        You mean everything to me and I hate seeing you upset 💔
+    </p>
+
+    <p>
+        Please forgive me. I promise I'll do better and make you smile again 😊
+    </p>
+
+    <button onclick="showMessage()">Click if you still love me 😳</button>
+    <button onclick="playMusic()">Play Music 🎵</button>
+    <button onclick="pauseMusic()">Pause Music ⏸️</button>
+
+    <div id="hiddenMessage">
+        💖 <span class="name">Aisha</span>, you are my happiness 💖<br>
+        I’ll keep trying until I see your smile again 😊
+    </div>
+
+    <!-- Music -->
+    <audio id="bgMusic" loop>
+        <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function showMessage() {
+            document.getElementById("hiddenMessage").style.display = "block";
+        }
+
+        function playMusic() {
+            document.getElementById("bgMusic").play();
+        }
+
+        function pauseMusic() {
+            document.getElementById("bgMusic").pause();
+        }
+
+        // Floating hearts
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "❤️";
+
+            heart.style.left = Math.random() * window.innerWidth + "px";
+            heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+            heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        setInterval(createHeart, 300);
+    </script>
+
+</body>
+</html>

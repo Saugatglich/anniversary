@@ -1,0 +1,173 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy 2nd Anniversary ❤️</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body{
+        height:100vh;
+        overflow:hidden;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        background: linear-gradient(135deg,#ff758c,#ff7eb3,#ffb199);
+        position:relative;
+    }
+
+    .container{
+        text-align:center;
+        color:white;
+        padding:40px;
+        border-radius:25px;
+        backdrop-filter: blur(10px);
+        background: rgba(255,255,255,0.15);
+        box-shadow:0 8px 30px rgba(0,0,0,0.2);
+        animation: fadeIn 2s ease;
+        z-index:10;
+    }
+
+    h1{
+        font-size:3rem;
+        margin-bottom:15px;
+        animation: glow 2s infinite alternate;
+    }
+
+    h2{
+        font-size:2rem;
+        margin-bottom:20px;
+    }
+
+    p{
+        font-size:1.2rem;
+        line-height:1.8;
+        max-width:600px;
+    }
+
+    .heart{
+        position:absolute;
+        color:white;
+        font-size:20px;
+        animation: float 8s linear infinite;
+        opacity:0.7;
+    }
+
+    button{
+        margin-top:30px;
+        padding:15px 30px;
+        border:none;
+        border-radius:30px;
+        background:white;
+        color:#ff4f81;
+        font-size:1rem;
+        cursor:pointer;
+        transition:0.3s;
+        font-weight:bold;
+    }
+
+    button:hover{
+        transform:scale(1.1);
+        background:#ffe4ec;
+    }
+
+    #hiddenMessage{
+        margin-top:20px;
+        display:none;
+        font-size:1.3rem;
+        animation: fadeIn 1s ease;
+    }
+
+    @keyframes float{
+        0%{
+            transform:translateY(100vh) scale(0);
+            opacity:0;
+        }
+        50%{
+            opacity:0.8;
+        }
+        100%{
+            transform:translateY(-10vh) scale(1.5);
+            opacity:0;
+        }
+    }
+
+    @keyframes glow{
+        from{
+            text-shadow:0 0 10px white;
+        }
+        to{
+            text-shadow:0 0 25px #fff, 0 0 40px #ffdde1;
+        }
+    }
+
+    @keyframes fadeIn{
+        from{
+            opacity:0;
+            transform:translateY(20px);
+        }
+        to{
+            opacity:1;
+            transform:translateY(0);
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>❤️ Happy 2nd Anniversary ❤️</h1>
+
+    <h2>Saugat Dahal & Yunisha Amatya</h2>
+
+    <p>
+        Two beautiful years together, filled with memories,
+        laughter, love, and countless moments I’ll always treasure.
+        Thank you for being part of my life, Yunisha.
+        No matter what happens, you’ll always hold a special place in my heart. ❤️
+    </p>
+
+    <button onclick="showMessage()">Click Me ❤️</button>
+
+    <div id="hiddenMessage">
+        I love you more every single day.  
+        Happy Anniversary Yunisha ❤️
+    </div>
+</div>
+
+<script>
+    function showMessage(){
+        document.getElementById("hiddenMessage").style.display = "block";
+    }
+
+    function createHeart(){
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+        heart.style.animationDuration = (Math.random() * 5 + 5) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 8000);
+    }
+
+    setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
+```
